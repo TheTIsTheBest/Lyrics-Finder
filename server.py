@@ -22,6 +22,8 @@ Déploiement PythonAnywhere :
 
 from flask import Flask, jsonify, request, send_from_directory
 import requests
+from flask_cors import CORS
+
 
 app = Flask(__name__, static_folder=".")
 
@@ -30,6 +32,13 @@ UA = {"User-Agent": "LyricFinder/1.0"}
 # Cache mémoire anti-rate-limit : {cle: (statut_http, reponse_json)}
 _CACHE = {}
 
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "https://thetlyrics-finder.netlify.app"
+        ]
+    }
+})
 
 def _cached(key, fetch):
     if key in _CACHE:
